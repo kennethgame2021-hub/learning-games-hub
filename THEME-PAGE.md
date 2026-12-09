@@ -18,7 +18,7 @@ the two learning-game sites. Read it before changing the hub pages.
   More games will be added in future, for these and possibly other grades.
 - Each game is a separate, self-contained GitHub Pages site published from the
   **kennethgame2021-hub** account. Until now there was no shared home page, so
-  the four sites were only reachable by typing their URLs.
+  the five sites were only reachable by typing their URLs.
 - The hub gives each daughter one friendly, memorable page with big picture
   cards, and gives the parent one place to add links as new games are built.
 - The hub is **not a game**: no score, no password, no build step. It links out
@@ -30,7 +30,7 @@ the two learning-game sites. Read it before changing the hub pages.
 |---|---|---|---|
 | `index.html` | Theme page (chooser) | Split: underwater + space | — |
 | `p3.html` | P.3 child page | Cute underwater | 中文科, 常識科 |
-| `p5.html` | P.5 child page | Space explorer | 人文科, 科學科 |
+| `p5.html` | P.5 child page | Space explorer | 中文科, 人文科, 科學科 |
 
 Each child page links back to `index.html` and to the other grade page.
 
@@ -40,6 +40,7 @@ Each child page links back to `index.html` and to the other grade page.
 |---|---|---|
 | P.3 | 中文科 | https://kennethgame2021-hub.github.io/p3-chinese-game/ |
 | P.3 | 常識科 | https://kennethgame2021-hub.github.io/p3-general-studies-game/ |
+| P.5 | 中文科 | https://kennethgame2021-hub.github.io/p5-chinese-game/ |
 | P.5 | 人文科 | https://kennethgame2021-hub.github.io/p5-humanities-game/ |
 | P.5 | 科學科 | https://kennethgame2021-hub.github.io/p5-science-game/ |
 
@@ -65,14 +66,15 @@ Each child page links back to `index.html` and to the other grade page.
 
 - Dark starfield page with a nebula hero panel, twinkling stars, ringed planet
   and a hovering rocket.
-- Subject cards: dark "mission panel" cards with gold (人文) and cyan/violet
-  (科學) accents and a soft glow on hover.
+- Subject cards: dark "mission panel" cards with coral (中文), gold (人文) and
+  cyan/violet (科學) accents and a soft glow on hover.
 
 ### Icons
 
 - Every subject has a hand-built **inline SVG** icon; no icon fonts, images or
   CDNs, so the hub works offline when opened as a file.
-- 中文: open storybook with the character 文 and pencil lines.
+- 中文: open storybook with the character 文 and pencil lines (reused on the
+  P.5 page with a coral tint).
 - 常識: globe with continents and a magnifying glass.
 - 人文: treasure-style map, dotted route, flag and sun.
 - 科學: bubbling flask with an electron orbit.
@@ -115,7 +117,7 @@ and checks that:
 
 - all three pages load with no JavaScript errors;
 - the two world links and both back/switch links resolve to local files;
-- each child page has the expected subject links (including the four live
+- each child page has the expected subject links (including the five live
   game URLs) plus the "coming soon" card;
 - pages do not overflow horizontally at a 390 px mobile viewport;
 - screenshots are written to the temp folder for a quick visual check.
