@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="P.3 學習遊戲：中文科與常識科，海底探險主題，支援手機和平板。">
+<title>P.3 海底學習探險 · 學習遊戲基地</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230369a1'/%3E%3Cpath d='M13 32c9-11 24-11 32 0-8 11-23 11-32 0z' fill='%23ffd166'/%3E%3Cpath d='M45 32l9-8v16z' fill='%23ff9f43'/%3E%3Ccircle cx='24' cy='30' r='2.6' fill='%23120a2e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0b3c5d;
+  --muted:#5b7490;
+  --sky:#eefaff;
+  --font:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{height:100%}
+body{
+  font-family:var(--font);color:var(--ink);min-height:100svh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255,209,102,.22), transparent 30%),
+    radial-gradient(circle at 94% 8%, rgba(49,200,255,.16), transparent 34%),
+    var(--sky);
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 44px}
+
+/* ---------- Top bar ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:20px 0 10px}
+.tb-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 17px;border-radius:999px;text-decoration:none;
+  background:#fff;border:2px solid #cfeaf7;color:#0b5c85;
+  font-size:.9rem;font-weight:800;font-family:inherit;
+  box-shadow:0 4px 12px rgba(6,72,110,.08);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.tb-btn:hover{transform:translateY(-2px);border-color:#7cc9e8;box-shadow:0 8px 18px rgba(6,72,110,.14)}
+.tb-btn:focus-visible{outline:4px solid rgba(3,105,161,.45);outline-offset:3px}
+.crumb{flex:1;text-align:center;font-size:.88rem;font-weight:800;letter-spacing:.1em;color:#4f829f}
+.tb-btn.swap{background:linear-gradient(120deg,#2d2a6e,#4b3fae);color:#fff;border-color:transparent}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  border-radius:32px;padding:46px 38px 70px;
+  background:linear-gradient(180deg,#41c3f5 0%,#0b8fd1 55%,#04689f 100%);
+  box-shadow:0 24px 54px rgba(4,80,125,.28);
+  margin-bottom:26px;
+}
+.hero-rays{
+  position:absolute;inset:-40% -20% auto -20%;height:120%;z-index:0;pointer-events:none;
+  background:repeating-conic-gradient(from 198deg at 16% 0%, rgba(255,255,255,.18) 0deg 6deg, transparent 6deg 22deg);
+  -webkit-mask-image:linear-gradient(#000 24%,transparent 80%);
+  mask-image:linear-gradient(#000 24%,transparent 80%);
+  filter:blur(1px);
+}
+.hero-bubble{
+  position:absolute;bottom:-40px;z-index:0;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(255,255,255,.6);
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.9),rgba(255,255,255,.12) 55%,transparent 70%);
+  animation:rise linear infinite;
+}
+.hb1{left:8%;width:20px;height:20px;animation-duration:10s;animation-delay:-3s}
+.hb2{left:32%;width:12px;height:12px;animation-duration:8.5s;animation-delay:-6s}
+.hb3{left:55%;width:26px;height:26px;animation-duration:12s;animation-delay:-1s}
+.hb4{left:72%;width:15px;height:15px;animation-duration:9.5s;animation-delay:-7s}
+.hb5{left:88%;width:22px;height:22px;animation-duration:11s;animation-delay:-4s}
+@keyframes rise{
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  12%{opacity:.7}
+  80%{opacity:.4}
+  100%{transform:translateY(-300px) scale(1);opacity:0}
+}
+.hero-fish{
+  position:absolute;right:7%;top:15%;width:132px;z-index:0;
+  filter:drop-shadow(0 12px 20px rgba(0,35,70,.3));
+  animation:swim 8s ease-in-out infinite;pointer-events:none;
+}
+.hero-fish.small{right:28%;left:auto;top:auto;bottom:19%;width:70px;animation-duration:10s;animation-delay:-3s}
+@keyframes swim{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  35%{transform:translate(-12px,-9px) rotate(-2deg)}
+  70%{transform:translate(7px,7px) rotate(2deg)}
+}
+.hero-wave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:54px;z-index:1;display:block}
+.hero-inner{position:relative;z-index:2}
+.eyebrow{
+  display:inline-block;padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.38);
+  font-size:.76rem;font-weight:800;letter-spacing:.16em;color:#fff;
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+.hero h1{
+  margin-top:14px;color:#fff;font-size:clamp(2rem,4.4vw,3rem);
+  letter-spacing:.03em;line-height:1.12;text-shadow:0 5px 20px rgba(0,35,70,.3);
+}
+.hero .sub{margin-top:10px;color:rgba(255,255,255,.93);font-size:1.05rem;font-weight:700;line-height:1.6}
+
+/* ---------- Section head ---------- */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 4px 16px}
+.section-head h2{font-size:1.35rem;letter-spacing:.04em}
+.section-head p{color:var(--muted);font-size:.88rem;font-weight:700}
+
+/* ---------- Game cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+.game-card{
+  position:relative;display:flex;flex-direction:column;gap:15px;
+  background:#fff;border-radius:26px;padding:24px 24px 22px;text-decoration:none;color:var(--ink);
+  border:3px solid transparent;
+  box-shadow:0 14px 34px rgba(6,72,110,.10);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.game-card:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 22px 46px rgba(6,72,110,.17)}
+.game-card:focus-visible{outline:4px solid rgba(3,105,161,.5);outline-offset:4px;transform:translateY(-5px);border-color:var(--a)}
+.card-icon{width:92px;height:92px;border-radius:24px;background:var(--tint);display:grid;place-items:center;flex:none}
+.card-icon svg{width:78px;height:78px;display:block}
+.kicker{font-size:.72rem;font-weight:900;letter-spacing:.18em;color:var(--chip);margin-bottom:5px}
+.game-card h2{font-size:1.55rem;letter-spacing:.03em}
+.desc{color:var(--muted);font-size:.96rem;font-weight:600;line-height:1.66;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.chips span{
+  font-size:.76rem;font-weight:800;padding:6px 12px;border-radius:999px;
+  background:var(--tint);color:var(--chip);
+}
+.go{
+  margin-top:auto;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;border-radius:999px;
+  font-size:.95rem;font-weight:800;
+  background:var(--tint);color:var(--chip);
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.game-card:hover .go,.game-card:focus-visible .go{
+  background:linear-gradient(120deg,var(--a),var(--b));color:var(--goink);
+}
+.game-card:hover .go .arr{transform:translateX(4px)}
+.go .arr{transition:transform .2s ease}
+
+.soon{
+  grid-column:1/-1;align-items:center;text-align:center;justify-content:center;
+  border:3px dashed rgba(3,105,161,.28);background:rgba(255,255,255,.55);
+  box-shadow:none;padding:30px 24px;gap:10px;
+}
+.soon-plus{
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;border:2px solid rgba(3,105,161,.22);
+  font-size:1.7rem;font-weight:800;color:#0b7fc4;line-height:1;
+}
+.soon h2{font-size:1.15rem}
+.soon .desc{margin-top:0}
+.soon:hover{transform:none;border-color:rgba(3,105,161,.28);box-shadow:none}
+
+.footnote{margin-top:22px;text-align:center;color:#7d9cb1;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px 34px}
+  .topbar{padding:16px 0 6px}
+  .crumb{display:none}
+  .tb-btn{padding:9px 14px;font-size:.83rem}
+  .hero{border-radius:26px;padding:32px 22px 54px;margin-bottom:20px}
+  .hero h1{font-size:1.95rem}
+  .hero .sub{font-size:.95rem}
+  .hero-fish{width:92px;right:4%;top:11%}
+  .hero-fish.small{display:none}
+  .section-head{margin-bottom:12px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .game-card{padding:20px}
+  .card-icon{width:80px;height:80px;border-radius:21px}
+  .card-icon svg{width:68px;height:68px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .game-card:hover,.game-card:focus-visible{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="tb-btn" href="index.html"><span aria-hidden="true">&larr;</span> 學習基地</a>
+    <span class="crumb">P.3 · 海底探險</span>
+    <a class="tb-btn swap" href="p5.html">P.5 星際任務 <span aria-hidden="true">&rarr;</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-rays" aria-hidden="true"></span>
+      <span class="hero-bubble hb1" aria-hidden="true"></span>
+      <span class="hero-bubble hb2" aria-hidden="true"></span>
+      <span class="hero-bubble hb3" aria-hidden="true"></span>
+      <span class="hero-bubble hb4" aria-hidden="true"></span>
+      <span class="hero-bubble hb5" aria-hidden="true"></span>
+
+      <svg class="hero-fish" viewBox="0 0 120 80" aria-hidden="true">
+        <ellipse cx="58" cy="42" rx="36" ry="24" fill="#ff9f43"/>
+        <ellipse cx="52" cy="50" rx="26" ry="12" fill="#ffd8a8" opacity=".85"/>
+        <path d="M92 42l22-17v34z" fill="#ff7f11"/>
+        <path d="M52 20c5-9 13-9 17-2l-8 6z" fill="#ff7f11"/>
+        <circle cx="36" cy="35" r="7" fill="#fff"/>
+        <circle cx="38" cy="36" r="3.4" fill="#14213d"/>
+        <circle cx="40" cy="34" r="1.2" fill="#fff"/>
+        <path d="M28 48c4 4 9 4 12 0" stroke="#b34700" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <svg class="hero-fish small" viewBox="0 0 120 80" aria-hidden="true">
+        <ellipse cx="58" cy="42" rx="36" ry="24" fill="#ffd166"/>
+        <path d="M92 42l22-17v34z" fill="#f4a300"/>
+        <circle cx="36" cy="35" r="7" fill="#fff"/>
+        <circle cx="38" cy="36" r="3.4" fill="#14213d"/>
+        <circle cx="40" cy="34" r="1.2" fill="#fff"/>
+      </svg>
+
+      <div class="hero-inner">
+        <span class="eyebrow">PRIMARY 3 · 海底探險</span>
+        <h1>海底學習探險</h1>
+        <p class="sub">揀一個科目，潛入知識海洋，收集你的星星！</p>
+      </div>
+
+      <svg class="hero-wave" viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30c90-18 180 14 290 12s210-24 350-14 240 22 360 6v20H0z" fill="#eefaff"/>
+      </svg>
+    </section>
+
+    <div class="section-head">
+      <h2>揀一個科目開始</h2>
+      <p>點一下卡片即可進入遊戲</p>
+    </div>
+
+    <section class="grid" aria-label="P.3 科目遊戲">
+
+      <a class="game-card" href="https://kennethgame2021-hub.github.io/p3-chinese-game/" target="_blank" rel="noopener"
+         style="--a:#ff4d6d;--b:#ff9a8b;--tint:#fff0f3;--chip:#b3123f;--goink:#fff">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 96 96">
+            <defs>
+              <linearGradient id="cnPage" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffdf7"/>
+                <stop offset="1" stop-color="#ffe8d6"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 30c10-5 21-5 30 2v42c-9-7-20-7-30-2V30z" fill="url(#cnPage)" stroke="#ff4d6d" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M78 30c-10-5-21-5-30 2v42c9-7 20-7 30-2V30z" fill="#fffdf7" stroke="#ff4d6d" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M48 32v42" stroke="#ff4d6d" stroke-width="3.5"/>
+            <text x="33" y="61" text-anchor="middle" font-size="21" font-weight="900" fill="#e6395e"
+                  font-family="'Microsoft JhengHei','PingFang TC',sans-serif">文</text>
+            <path d="M58 44h12M58 52h12M58 60h9" stroke="#ffb3c1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M77 20l1.7 4.6 4.6 1.7-4.6 1.7L77 32.6l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#ffd54f"/>
+          </svg>
+        </span>
+        <div class="card-body">
+          <p class="kicker">CHINESE · 中文</p>
+          <h2>中文科</h2>
+          <p class="desc">認字、詞語、閱讀理解與句子重組，一邊玩一邊溫習。</p>
+          <p class="chips"><span>8 個單元</span><span>模擬試卷</span><span>閱讀理解</span></p>
+        </div>
+        <span class="go">開始遊玩 <span class="arr" aria-hidden="true">&rarr;</span></span>
+      </a>
+
+      <a class="game-card" href="https://kennethgame2021-hub.github.io/p3-general-studies-game/" target="_blank" rel="noopener"
+         style="--a:#0aa89b;--b:#5fe3c9;--tint:#e9fbf7;--chip:#07756d;--goink:#fff">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 96 96">
+            <circle cx="42" cy="42" r="26" fill="#e3f8ff" stroke="#0aa89b" stroke-width="3.4"/>
+            <path d="M42 16v52M16 42h52" stroke="#0aa89b" stroke-width="2.4" opacity=".55"/>
+            <ellipse cx="42" cy="42" rx="12" ry="26" fill="none" stroke="#0aa89b" stroke-width="2.4" opacity=".55"/>
+            <path d="M27 32c4-5 11-4 12 1 1 4-3 5-6 4-3-1-7 0-6-5z" fill="#38b000"/>
+            <path d="M45 47c5-1 9 3 7 8-1 4-7 5-9 1-2-3 0-8 2-9z" fill="#38b000"/>
+            <circle cx="62" cy="60" r="13" fill="rgba(255,255,255,.72)" stroke="#0b7d6f" stroke-width="5.5"/>
+            <path d="M71.5 69.5L82 80" stroke="#0b7d6f" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="58" cy="56" r="3" fill="#fff" opacity=".9"/>
+          </svg>
+        </span>
+        <div class="card-body">
+          <p class="kicker">GENERAL STUDIES · 常識</p>
+          <h2>常識科</h2>
+          <p class="desc">健康、環境、科學與生活常識，用遊戲記住課本重點。</p>
+          <p class="chips"><span>12 個單元</span><span>模擬試卷</span><span>常識問答</span></p>
+        </div>
+        <span class="go">開始遊玩 <span class="arr" aria-hidden="true">&rarr;</span></span>
+      </a>
+
+      <!-- Future subject: copy a game-card block above, change href/text, set
+           --a/--b/--tint/--chip/--goink colours, then swap the inline SVG icon. -->
+      <div class="game-card soon">
+        <span class="soon-plus" aria-hidden="true">+</span>
+        <h2>更多科目即將加入</h2>
+        <p class="desc">新的學習遊戲正在建造中，敬請期待！</p>
+      </div>
+
+    </section>
+
+    <p class="footnote">點擊科目會另開新分頁進入遊戲網站 · 支援手機、平板與電腦</p>
+  </main>
+
+</div>
+</body>
+</html>
