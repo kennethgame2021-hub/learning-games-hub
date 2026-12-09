@@ -128,12 +128,11 @@ node C:\Users\kenya\learning-games\build-sources\tests\test_hub.js
 
 ## Publishing status
 
-- Built locally on 2026-12-09.
-- Planned deployment: a new public repo
-  `kennethgame2021-hub/learning-games-hub` with Pages from `main` (`/`), giving:
+- Live since 2026-12-09.
+- Repo: `kennethgame2021-hub/learning-games-hub`, Pages from `main` (`/`):
   - https://kennethgame2021-hub.github.io/learning-games-hub/
   - https://kennethgame2021-hub.github.io/learning-games-hub/p3.html
   - https://kennethgame2021-hub.github.io/learning-games-hub/p5.html
-- Publish steps follow `DEPLOYMENT.md` (create repo, enable Pages via API,
-  commit and push, verify the live build). Update `DEPLOYMENT.md`,
-  `README.md` and `AGENTS.md` when it goes live.
+- The local `index.html`, `p3.html` and `p5.html` were verified byte-for-byte
+  (SHA-256) against the live pages after the first Pages build.
+- Update steps are in `DEPLOYMENT.md`; push to `origin main` from `hub/`.
