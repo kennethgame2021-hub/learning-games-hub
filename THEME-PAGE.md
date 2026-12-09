@@ -43,13 +43,21 @@ Each child page links back to `index.html` and to the other grade page.
   plain text — `auth.js` compares a small hash.
 - `index.html` asks for the password first. On success it stores a
   `sessionStorage` flag (`lg-hub-auth`), so opening `p3.html` / `p5.html` from
-  the theme page (same tab) does **not** ask again.
+  the theme page does **not** ask again.
+- Unlocked hub links also carry a short `#lg=…` marker. It makes the handoff
+  work in a new tab or when the browser blocks `sessionStorage`; the next page
+  reads the marker and removes it from the address bar with
+  `history.replaceState`.
+- The five subject games accept the same marker (`#lg=4f27f717`) and open
+  directly into the game, then clean the URL. This works across the separate
+  GitHub Pages sites. A direct game URL without the marker still shows the
+  game's own password gate.
 - Directly opening a child page URL in a fresh tab/session **does** show its
   themed lock screen. Unlocking there also unlocks the other hub pages for that
   tab session.
 - The flag lives in `sessionStorage`, so closing the tab/browser locks the hub
-  again. Games are separate sites with their own password gate, so they still
-  ask once per game.
+  again. Each game keeps a `sessionStorage` flag for its own origin, so it does
+  not ask again in that tab.
 - This is a soft gate for family use, not real security: the pages are public
   static files and the DOM is still readable.
 - To change the password, update `PWD_HASH` in `auth.js` (FNV-1a of

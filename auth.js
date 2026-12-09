@@ -1,9 +1,13 @@
 /* Shared password gate for the learning-games hub.
-   Unlock once on index.html; p3.html and p5.html inherit the session.
-   The same family password is used by all the games. */
+   Unlock once on index.html; the child pages and subject games inherit the
+   session. The unlock is also passed in the link URL (#lg=...) so it works in
+   a new tab or when the browser blocks sessionStorage; the marker is removed
+   from the address bar as soon as the next page reads it. */
 (function () {
   var STORAGE_KEY = 'lg-hub-auth';
   var PWD_HASH = '4f27f717';
+  var UNLOCK_HASH = 'lg=' + PWD_HASH;
+  var unlocked = false;
 
   function hash(text) {
     var h = 2166136261 >>> 0;
@@ -23,7 +27,33 @@
     try { sessionStorage.setItem(STORAGE_KEY, 'granted'); } catch (e) {}
   }
 
-  if (!isUnlocked()) document.documentElement.classList.add('locked');
+  function clearHash() {
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  unlocked = isUnlocked();
+  if (!unlocked && location.hash === '#' + UNLOCK_HASH) {
+    unlocked = true;
+    rememberUnlock();
+    clearHash();
+  }
+  if (!unlocked) document.documentElement.classList.add('locked');
+
+  function tagLink(e) {
+    if (!unlocked) return;
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    var raw = link.getAttribute('href');
+    if (!raw || /^(#|javascript:|mailto:|tel:)/i.test(raw)) return;
+    var url;
+    try { url = new URL(link.href, location.href); } catch (err) { return; }
+    var sameOrigin = url.origin === location.origin;
+    var isGame = url.hostname === 'kennethgame2021-hub.github.io';
+    if (!sameOrigin && !isGame) return;
+    url.hash = UNLOCK_HASH;
+    link.href = url.href;
+  }
+  document.addEventListener('click', tagLink, true);
 
   function ready(fn) {
     if (document.readyState === 'loading') {
@@ -47,6 +77,7 @@
         input.focus();
         return;
       }
+      unlocked = true;
       rememberUnlock();
       error.hidden = true;
       document.documentElement.classList.remove('locked');
