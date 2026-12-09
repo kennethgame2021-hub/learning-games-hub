@@ -32,7 +32,7 @@
   }
 
   unlocked = isUnlocked();
-  if (!unlocked && location.hash === '#' + UNLOCK_HASH) {
+  if (location.hash === '#' + UNLOCK_HASH) {
     unlocked = true;
     rememberUnlock();
     clearHash();
