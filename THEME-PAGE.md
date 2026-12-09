@@ -21,8 +21,9 @@ the two learning-game sites. Read it before changing the hub pages.
   the five sites were only reachable by typing their URLs.
 - The hub gives each daughter one friendly, memorable page with big picture
   cards, and gives the parent one place to add links as new games are built.
-- The hub is **not a game**: no score, no password, no build step. It links out
-  to the existing game sites in a new tab.
+- The hub is **not a game**: no score, no build step. It has one shared family
+  password gate (same password as the games) and links out to the game sites in
+  a new tab.
 
 ## Page map
 
@@ -31,8 +32,28 @@ the two learning-game sites. Read it before changing the hub pages.
 | `index.html` | Theme page (chooser) | Split: underwater + space | — |
 | `p3.html` | P.3 child page | Cute underwater | 中文科, 常識科 |
 | `p5.html` | P.5 child page | Space explorer | 中文科, 人文科, 科學科 |
+| `auth.js` | Shared password gate logic | — | — |
+| `auth.css` | Shared lock-screen styles | Warm / sea / space | — |
 
 Each child page links back to `index.html` and to the other grade page.
+
+## Password gate
+
+- The family password is the **same as the games**; it is not stored in
+  plain text — `auth.js` compares a small hash.
+- `index.html` asks for the password first. On success it stores a
+  `sessionStorage` flag (`lg-hub-auth`), so opening `p3.html` / `p5.html` from
+  the theme page (same tab) does **not** ask again.
+- Directly opening a child page URL in a fresh tab/session **does** show its
+  themed lock screen. Unlocking there also unlocks the other hub pages for that
+  tab session.
+- The flag lives in `sessionStorage`, so closing the tab/browser locks the hub
+  again. Games are separate sites with their own password gate, so they still
+  ask once per game.
+- This is a soft gate for family use, not real security: the pages are public
+  static files and the DOM is still readable.
+- To change the password, update `PWD_HASH` in `auth.js` (FNV-1a of
+  `lg-hub|<password>`); keep it in sync with the games' `PWD` value.
 
 ## Live game links used by the hub
 
@@ -88,8 +109,9 @@ Each child page links back to `index.html` and to the other grade page.
   `:focus-visible` ring.
 - `prefers-reduced-motion` disables all decorative animation.
 - Offline-first: plain HTML/CSS/JS, no external fonts, scripts or images.
-- No family password on the hub (decided 2026-12-09); only the games keep
-  their own password gate.
+- One family password gate on the hub (added 2026-12-09), using the same
+  password as the games; unlocking the theme page also unlocks the child pages
+  in that tab session. Games keep their own separate gate.
 - Privacy: pages show P.3 / P.5 labels only. Do not add student names, classes
   or scores, because the sites are public.
 
@@ -116,6 +138,10 @@ There is no build step and no framework; edit the HTML directly.
 and checks that:
 
 - all three pages load with no JavaScript errors;
+- the theme page starts locked, rejects a wrong password and unlocks with the
+  family password;
+- a child page opened after the theme page is auto-unlocked, while a direct
+  child-page load shows its own themed lock screen;
 - the two world links and both back/switch links resolve to local files;
 - each child page has the expected subject links (including the five live
   game URLs) plus the "coming soon" card;

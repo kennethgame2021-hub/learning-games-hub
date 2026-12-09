@@ -1,0 +1,111 @@
+/* Shared password gate for the learning-games hub (index, P.3 and P.5 pages). */
+html.locked,html.locked body{overflow:hidden}
+html.locked .page,html.locked .wrap{visibility:hidden}
+
+.lock-screen{
+  position:fixed;inset:0;z-index:9999;display:none;
+  align-items:center;justify-content:center;padding:24px;
+  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html.locked .lock-screen{display:flex}
+.lock-screen::before{content:"";position:absolute;inset:0;z-index:-1}
+main:focus{outline:none}
+
+.lock-card{
+  position:relative;width:min(400px,100%);border-radius:30px;
+  padding:38px 30px 28px;text-align:center;
+  background:var(--lk-card);color:var(--lk-ink);
+  box-shadow:0 26px 60px rgba(10,20,50,.3);
+}
+.lock-icon{
+  width:76px;height:76px;margin:0 auto 16px;border-radius:24px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--lk-icon-a),var(--lk-icon-b));
+  box-shadow:0 12px 26px rgba(30,20,60,.2);
+}
+.lock-icon svg{width:40px;height:40px;display:block}
+.lock-card h2{font-size:1.5rem;letter-spacing:.04em;line-height:1.2}
+.lock-sub{margin-top:8px;font-size:.92rem;font-weight:700;color:var(--lk-muted)}
+.lock-field{margin-top:20px;text-align:left}
+.lock-field label{
+  display:block;margin-bottom:8px;
+  font-size:.78rem;font-weight:900;letter-spacing:.14em;color:var(--lk-muted);
+}
+.lock-field input{
+  width:100%;padding:14px 16px;border-radius:16px;
+  border:3px solid var(--lk-field-border);background:var(--lk-field);color:var(--lk-ink);
+  font-family:inherit;font-size:1.1rem;font-weight:800;text-align:center;letter-spacing:.08em;
+  outline:none;transition:border-color .18s ease,box-shadow .18s ease;
+}
+.lock-field input::placeholder{color:var(--lk-muted);opacity:.7;font-weight:700;letter-spacing:.02em}
+.lock-field input:focus{border-color:var(--lk-focus);box-shadow:0 0 0 4px var(--lk-ring)}
+.lock-error{margin-top:11px;font-size:.88rem;font-weight:800;color:var(--lk-error)}
+.lock-btn{
+  margin-top:16px;width:100%;padding:15px 18px;border:none;border-radius:999px;
+  font-family:inherit;font-size:1.05rem;font-weight:900;letter-spacing:.03em;
+  color:var(--lk-btn-ink);cursor:pointer;
+  background:linear-gradient(120deg,var(--lk-btn-a),var(--lk-btn-b));
+  box-shadow:0 12px 26px var(--lk-btn-glow);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.lock-btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px var(--lk-btn-glow)}
+.lock-btn:active{transform:translateY(0)}
+.lock-btn:focus-visible{outline:3px solid var(--lk-focus);outline-offset:3px}
+.lock-note{margin-top:14px;font-size:.75rem;font-weight:700;line-height:1.65;color:var(--lk-muted)}
+
+/* Warm theme - theme page */
+.lock-warm{
+  --lk-ink:#1b1f3b;--lk-muted:#6b6f8d;--lk-card:#fffdf8;
+  --lk-field:#fff;--lk-field-border:#e6dcc3;--lk-focus:#ffb703;--lk-ring:rgba(255,183,3,.22);
+  --lk-btn-a:#ffd54f;--lk-btn-b:#ff8a5c;--lk-btn-ink:#3a2400;--lk-btn-glow:rgba(255,138,92,.35);
+  --lk-icon-a:#ffd54f;--lk-icon-b:#ff8a5c;--lk-error:#c92a4a;
+}
+.lock-warm::before{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,209,102,.5), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(124,77,255,.16), transparent 40%),
+    #f7f3ea;
+}
+
+/* Sea theme - P.3 child page */
+.lock-sea{
+  --lk-ink:#0b3c5d;--lk-muted:#5b7490;--lk-card:#fff;
+  --lk-field:#f4fbff;--lk-field-border:#cfeaf7;--lk-focus:#0b8fd1;--lk-ring:rgba(11,143,209,.2);
+  --lk-btn-a:#ffd166;--lk-btn-b:#ff9f43;--lk-btn-ink:#3a2400;--lk-btn-glow:rgba(255,159,67,.35);
+  --lk-icon-a:#41c3f5;--lk-icon-b:#0b7fc4;--lk-error:#c92a4a;
+}
+.lock-sea::before{
+  background:
+    radial-gradient(circle at 14% 10%, rgba(255,255,255,.45), transparent 34%),
+    radial-gradient(circle at 86% 18%, rgba(255,209,102,.4), transparent 30%),
+    linear-gradient(180deg,#8fe0ff 0%,#3cbcf0 42%,#0b7fc4 100%);
+}
+
+/* Space theme - P.5 child page */
+.lock-space{
+  --lk-ink:#eef1ff;--lk-muted:#aab2dd;--lk-card:rgba(18,20,58,.94);
+  --lk-field:rgba(255,255,255,.06);--lk-field-border:rgba(124,141,255,.45);
+  --lk-focus:#31c8ff;--lk-ring:rgba(49,200,255,.2);
+  --lk-btn-a:#ffd54f;--lk-btn-b:#ffa52f;--lk-btn-ink:#3a2400;--lk-btn-glow:rgba(255,165,47,.3);
+  --lk-icon-a:#7c4dff;--lk-icon-b:#31c8ff;--lk-error:#ff8fa3;
+}
+.lock-space .lock-card{border:1px solid rgba(124,141,255,.38)}
+.lock-space::before{
+  background:
+    radial-gradient(520px 360px at 18% 16%, rgba(124,77,255,.4), transparent 70%),
+    radial-gradient(480px 340px at 84% 82%, rgba(49,200,255,.2), transparent 72%),
+    #060a24;
+}
+.lock-space .lock-field input:focus{background:rgba(255,255,255,.1)}
+
+@media (max-width:640px){
+  .lock-screen{padding:18px}
+  .lock-card{padding:32px 22px 24px;border-radius:26px}
+  .lock-icon{width:66px;height:66px;border-radius:21px}
+  .lock-icon svg{width:35px;height:35px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .lock-btn,.lock-field input{transition:none}
+  .lock-btn:hover{transform:none}
+}

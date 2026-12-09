@@ -198,8 +198,33 @@ body::before{
   .game-card:hover,.game-card:focus-visible{transform:none}
 }
 </style>
+<link rel="stylesheet" href="auth.css">
+<script src="auth.js"></script>
 </head>
 <body>
+
+<div class="lock-screen lock-space" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <span class="lock-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="12" y="27" width="40" height="29" rx="9" stroke="#fff" stroke-width="5"/>
+        <path d="M21 27v-7a11 11 0 0 1 22 0v7" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="32" cy="40" r="4" fill="#fff"/>
+        <path d="M32 44v6" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <h2 id="lockTitle">請輸入密碼</h2>
+    <p class="lock-sub">請向家長索取密碼</p>
+    <div class="lock-field">
+      <label for="pwdInput">密碼</label>
+      <input id="pwdInput" type="password" placeholder="輸入密碼" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <p class="lock-error" id="pwdErr" role="alert" hidden>密碼不正確，請再試一次</p>
+    <button class="lock-btn" id="pwdBtn" type="button">進入星際任務</button>
+    <p class="lock-note">解鎖後，選擇科目或轉換頁面都毋須再輸入。</p>
+  </div>
+</div>
+
 <div class="wrap">
 
   <header class="topbar">
